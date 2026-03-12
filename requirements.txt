@@ -1,0 +1,4 @@
+python-rtmidi
+pyyaml
+pyobjc-framework-Quartz
+pyobjc-framework-Cocoa

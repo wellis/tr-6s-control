@@ -1,0 +1,173 @@
+window_title: TR Editor
+scroll_sensitivity: 1
+controls:
+- name: BD INST FX
+  cc: 1
+  type: scroll
+  offset_x: 78
+  offset_y: 505
+- name: SD INST FX
+  cc: 2
+  type: scroll
+  offset_x: 175
+  offset_y: 508
+- name: LT INST FX
+  cc: 3
+  type: scroll
+  offset_x: 334
+  offset_y: 508
+- name: HC INST FX
+  cc: 4
+  type: scroll
+  offset_x: 520
+  offset_y: 509
+- name: CH INST FX
+  cc: 5
+  type: scroll
+  offset_x: 640
+  offset_y: 504
+- name: OH INST FX
+  cc: 6
+  type: scroll
+  offset_x: 724
+  offset_y: 507
+- name: ACCENT
+  cc: 9
+  type: scroll
+  offset_x: 71
+  offset_y: 193
+- name: REVERB LEVEL
+  cc: 10
+  type: scroll
+  offset_x: 145
+  offset_y: 196
+- name: REVERB TIME
+  cc: 11
+  type: scroll
+  offset_x: 203
+  offset_y: 192
+- name: DELAY LEVEL
+  cc: 12
+  type: scroll
+  offset_x: 276
+  offset_y: 191
+- name: DELAY TIME
+  cc: 13
+  type: scroll
+  offset_x: 342
+  offset_y: 198
+- name: DELAY FEEDBACK
+  cc: 14
+  type: scroll
+  offset_x: 394
+  offset_y: 198
+- name: MASTER FX CTRL
+  cc: 15
+  type: scroll
+  offset_x: 555
+  offset_y: 195
+- name: AUTO FILL CYCLE
+  cc: 16
+  type: scroll
+  offset_x: 722
+  offset_y: 192
+- name: MASTER FX ON/OFF
+  cc: 71
+  type: click
+  offset_x: 499
+  offset_y: 189
+- name: AUTO FILL ON/OFF
+  cc: 72
+  type: click
+  offset_x: 657
+  offset_y: 194
+- name: BD TUNE
+  cc: 81
+  type: scroll
+  offset_x: 81
+  offset_y: 302
+- name: SD TUNE
+  cc: 82
+  type: scroll
+  offset_x: 177
+  offset_y: 308
+- name: LT TUNE
+  cc: 83
+  type: scroll
+  offset_x: 331
+  offset_y: 308
+- name: HC TUNE
+  cc: 84
+  type: scroll
+  offset_x: 522
+  offset_y: 299
+- name: CH TUNE
+  cc: 85
+  type: scroll
+  offset_x: 637
+  offset_y: 307
+- name: OH TUNE
+  cc: 86
+  type: scroll
+  offset_x: 719
+  offset_y: 305
+- name: BD DECAY
+  cc: 89
+  type: scroll
+  offset_x: 84
+  offset_y: 368
+- name: SD DECAY
+  cc: 90
+  type: scroll
+  offset_x: 180
+  offset_y: 369
+- name: LT DECAY
+  cc: 91
+  type: scroll
+  offset_x: 338
+  offset_y: 370
+- name: HC DECAY
+  cc: 92
+  type: scroll
+  offset_x: 514
+  offset_y: 371
+- name: CH DECAY
+  cc: 93
+  type: scroll
+  offset_x: 637
+  offset_y: 369
+- name: OH DECAY
+  cc: 94
+  type: scroll
+  offset_x: 723
+  offset_y: 369
+- name: BD CTRL
+  cc: 97
+  type: scroll
+  offset_x: 81
+  offset_y: 430
+- name: SD CTRL
+  cc: 98
+  type: scroll
+  offset_x: 179
+  offset_y: 428
+- name: LT CTRL
+  cc: 99
+  type: scroll
+  offset_x: 328
+  offset_y: 431
+- name: HC CTRL
+  cc: 100
+  type: scroll
+  offset_x: 519
+  offset_y: 433
+- name: CH CTRL
+  cc: 101
+  type: scroll
+  offset_x: 635
+  offset_y: 432
+- name: OH CTRL
+  cc: 102
+  type: scroll
+  offset_x: 724
+  offset_y: 429
