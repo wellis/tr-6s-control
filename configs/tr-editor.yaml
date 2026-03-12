@@ -1,173 +1,314 @@
-window_title: TR Editor
-scroll_sensitivity: 1
+midi_output: TR-6S CTRL
+
+# SysEx address notes:
+#   Kit-level:     [0x10, null, 0x1t, 0xOO]  — null = current kit byte, t = track 0-5
+#   Pattern-level: [0xA1, 0xA0]              — address_type: pattern; prefix computed from current pattern
+#
+# Instruments: BD=0, SD=1, LT=2, HC=3, CH=4, OH=5
+#   Kit-Instrument A1: 0x10 (BD), 0x11 (SD), 0x12 (LT), 0x13 (HC), 0x14 (CH), 0x15 (OH)
+
 controls:
-- name: BD INST FX
+
+# ── Encoder Group 1 (CC 1–6): Global controls — direct SysEx ────────────────
+# Accent Level is pattern-level; Reverb/Delay are kit-level.
+
+- name: Accent Level
   cc: 1
-  type: scroll
-  offset_x: 78
-  offset_y: 505
-- name: SD INST FX
+  type: sysex
+  address_type: pattern
+  sysex_address: [0x01, 0x04]       # A1 A0 — A3 A2 derived from current pattern
+  value_min: 0
+  value_max: 255
+  value_default: 128
+
+- name: Reverb Level
   cc: 2
-  type: scroll
-  offset_x: 175
-  offset_y: 508
-- name: LT INST FX
+  type: sysex
+  sysex_address: [0x10, null, 0x01, 0x03]
+  value_min: 0
+  value_max: 255
+  value_default: 128
+
+- name: Reverb Time
   cc: 3
-  type: scroll
-  offset_x: 334
-  offset_y: 508
-- name: HC INST FX
+  type: sysex
+  sysex_address: [0x10, null, 0x01, 0x01]
+  value_min: 0
+  value_max: 255
+  value_default: 128
+
+- name: Delay Level
   cc: 4
-  type: scroll
-  offset_x: 520
-  offset_y: 509
-- name: CH INST FX
+  type: sysex
+  sysex_address: [0x10, null, 0x02, 0x02]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: Delay Time
   cc: 5
-  type: scroll
-  offset_x: 640
-  offset_y: 504
-- name: OH INST FX
+  type: sysex
+  sysex_address: [0x10, null, 0x02, 0x04]
+  value_min: 0
+  value_max: 255
+  value_default: 128
+
+- name: Delay Feedback
   cc: 6
-  type: scroll
-  offset_x: 724
-  offset_y: 507
-- name: ACCENT
+  type: sysex
+  sysex_address: [0x10, null, 0x02, 0x06]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+# ── Encoder Group 2 (CC 9–14): Gain per instrument — direct SysEx ───────────
+# Range: 0 (-Inf) to 170 (0x0A 0x0A = +40 dB max per SysEx spec)
+
+- name: BD Gain
   cc: 9
-  type: scroll
-  offset_x: 71
-  offset_y: 193
-- name: REVERB LEVEL
+  type: sysex
+  sysex_address: [0x10, null, 0x10, 0x0A]
+  value_min: 0
+  value_max: 170
+  value_default: 80
+
+- name: SD Gain
   cc: 10
-  type: scroll
-  offset_x: 145
-  offset_y: 196
-- name: REVERB TIME
+  type: sysex
+  sysex_address: [0x10, null, 0x11, 0x0A]
+  value_min: 0
+  value_max: 170
+  value_default: 80
+
+- name: LT Gain
   cc: 11
-  type: scroll
-  offset_x: 203
-  offset_y: 192
-- name: DELAY LEVEL
+  type: sysex
+  sysex_address: [0x10, null, 0x12, 0x0A]
+  value_min: 0
+  value_max: 170
+  value_default: 80
+
+- name: HC Gain
   cc: 12
-  type: scroll
-  offset_x: 276
-  offset_y: 191
-- name: DELAY TIME
+  type: sysex
+  sysex_address: [0x10, null, 0x13, 0x0A]
+  value_min: 0
+  value_max: 170
+  value_default: 80
+
+- name: CH Gain
   cc: 13
-  type: scroll
-  offset_x: 342
-  offset_y: 198
-- name: DELAY FEEDBACK
+  type: sysex
+  sysex_address: [0x10, null, 0x14, 0x0A]
+  value_min: 0
+  value_max: 170
+  value_default: 80
+
+- name: OH Gain
   cc: 14
-  type: scroll
-  offset_x: 394
-  offset_y: 198
-- name: MASTER FX CTRL
-  cc: 15
-  type: scroll
-  offset_x: 555
-  offset_y: 195
-- name: AUTO FILL CYCLE
-  cc: 16
-  type: scroll
-  offset_x: 722
-  offset_y: 192
-- name: MASTER FX ON/OFF
-  cc: 71
-  type: click
-  offset_x: 499
-  offset_y: 189
-- name: AUTO FILL ON/OFF
-  cc: 72
-  type: click
-  offset_x: 657
-  offset_y: 194
-- name: BD TUNE
+  type: sysex
+  sysex_address: [0x10, null, 0x15, 0x0A]
+  value_min: 0
+  value_max: 170
+  value_default: 80
+
+# ── Encoder Group 3 (CC 17–22): Pan per instrument — direct SysEx ───────────
+# Range: 0 (L127, hard left) to 254 (R127, hard right); centre = 127
+
+- name: BD Pan
+  cc: 17
+  type: sysex
+  sysex_address: [0x10, null, 0x10, 0x0C]
+  value_min: 0
+  value_max: 254
+  value_default: 127
+
+- name: SD Pan
+  cc: 18
+  type: sysex
+  sysex_address: [0x10, null, 0x11, 0x0C]
+  value_min: 0
+  value_max: 254
+  value_default: 127
+
+- name: LT Pan
+  cc: 19
+  type: sysex
+  sysex_address: [0x10, null, 0x12, 0x0C]
+  value_min: 0
+  value_max: 254
+  value_default: 127
+
+- name: HC Pan
+  cc: 20
+  type: sysex
+  sysex_address: [0x10, null, 0x13, 0x0C]
+  value_min: 0
+  value_max: 254
+  value_default: 127
+
+- name: CH Pan
+  cc: 21
+  type: sysex
+  sysex_address: [0x10, null, 0x14, 0x0C]
+  value_min: 0
+  value_max: 254
+  value_default: 127
+
+- name: OH Pan
+  cc: 22
+  type: sysex
+  sysex_address: [0x10, null, 0x15, 0x0C]
+  value_min: 0
+  value_max: 254
+  value_default: 127
+
+# ── Bottom row 1 (CC 81–86): Reverb Send per instrument — direct SysEx ──────
+
+- name: BD Reverb Send
   cc: 81
-  type: scroll
-  offset_x: 81
-  offset_y: 302
-- name: SD TUNE
+  type: sysex
+  sysex_address: [0x10, null, 0x10, 0x0E]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: SD Reverb Send
   cc: 82
-  type: scroll
-  offset_x: 177
-  offset_y: 308
-- name: LT TUNE
+  type: sysex
+  sysex_address: [0x10, null, 0x11, 0x0E]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: LT Reverb Send
   cc: 83
-  type: scroll
-  offset_x: 331
-  offset_y: 308
-- name: HC TUNE
+  type: sysex
+  sysex_address: [0x10, null, 0x12, 0x0E]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: HC Reverb Send
   cc: 84
-  type: scroll
-  offset_x: 522
-  offset_y: 299
-- name: CH TUNE
+  type: sysex
+  sysex_address: [0x10, null, 0x13, 0x0E]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: CH Reverb Send
   cc: 85
-  type: scroll
-  offset_x: 637
-  offset_y: 307
-- name: OH TUNE
+  type: sysex
+  sysex_address: [0x10, null, 0x14, 0x0E]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: OH Reverb Send
   cc: 86
-  type: scroll
-  offset_x: 719
-  offset_y: 305
-- name: BD DECAY
+  type: sysex
+  sysex_address: [0x10, null, 0x15, 0x0E]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+# ── Bottom row 2 (CC 89–94): Delay Send per instrument — direct SysEx ───────
+
+- name: BD Delay Send
   cc: 89
-  type: scroll
-  offset_x: 84
-  offset_y: 368
-- name: SD DECAY
+  type: sysex
+  sysex_address: [0x10, null, 0x10, 0x10]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: SD Delay Send
   cc: 90
-  type: scroll
-  offset_x: 180
-  offset_y: 369
-- name: LT DECAY
+  type: sysex
+  sysex_address: [0x10, null, 0x11, 0x10]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: LT Delay Send
   cc: 91
-  type: scroll
-  offset_x: 338
-  offset_y: 370
-- name: HC DECAY
+  type: sysex
+  sysex_address: [0x10, null, 0x12, 0x10]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: HC Delay Send
   cc: 92
-  type: scroll
-  offset_x: 514
-  offset_y: 371
-- name: CH DECAY
+  type: sysex
+  sysex_address: [0x10, null, 0x13, 0x10]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: CH Delay Send
   cc: 93
-  type: scroll
-  offset_x: 637
-  offset_y: 369
-- name: OH DECAY
+  type: sysex
+  sysex_address: [0x10, null, 0x14, 0x10]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: OH Delay Send
   cc: 94
-  type: scroll
-  offset_x: 723
-  offset_y: 369
-- name: BD CTRL
+  type: sysex
+  sysex_address: [0x10, null, 0x15, 0x10]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+# ── Bottom row 3 (CC 97–102): LFO Depth per instrument — direct SysEx ───────
+
+- name: BD LFO Depth
   cc: 97
-  type: scroll
-  offset_x: 81
-  offset_y: 430
-- name: SD CTRL
+  type: sysex
+  sysex_address: [0x10, null, 0x10, 0x14]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: SD LFO Depth
   cc: 98
-  type: scroll
-  offset_x: 179
-  offset_y: 428
-- name: LT CTRL
+  type: sysex
+  sysex_address: [0x10, null, 0x11, 0x14]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: LT LFO Depth
   cc: 99
-  type: scroll
-  offset_x: 328
-  offset_y: 431
-- name: HC CTRL
+  type: sysex
+  sysex_address: [0x10, null, 0x12, 0x14]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: HC LFO Depth
   cc: 100
-  type: scroll
-  offset_x: 519
-  offset_y: 433
-- name: CH CTRL
+  type: sysex
+  sysex_address: [0x10, null, 0x13, 0x14]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: CH LFO Depth
   cc: 101
-  type: scroll
-  offset_x: 635
-  offset_y: 432
-- name: OH CTRL
+  type: sysex
+  sysex_address: [0x10, null, 0x14, 0x14]
+  value_min: 0
+  value_max: 255
+  value_default: 0
+
+- name: OH LFO Depth
   cc: 102
-  type: scroll
-  offset_x: 724
-  offset_y: 429
+  type: sysex
+  sysex_address: [0x10, null, 0x15, 0x14]
+  value_min: 0
+  value_max: 255
+  value_default: 0
